@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support · Breeze Day and Breeze Drive</title>
+<meta name="description" content="Help with Breeze Day and Breeze Drive: drive detection, spoken road warnings, parking, trains, subscriptions, and how to get in touch.">
+<style>
+  :root {
+    --bg: #f6f9fb; --surface: #ffffff; --ink: #17242d; --muted: #55687a;
+    --line: #d6e1e8; --accent: #1d6f9e; --chip: #e3f0f7;
+    --display: ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", system-ui, sans-serif;
+    --body: -apple-system, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1820; --surface: #16222c; --ink: #e4edf2; --muted: #9db1bf; --line: #2a3a46; --accent: #6cb8e2; --chip: #1c3242; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; }
+  .page {
+    max-width: 44rem; margin: 0 auto; display: grid; gap: 2.25rem;
+    padding: 3rem max(16px, env(safe-area-inset-right)) 4rem max(16px, env(safe-area-inset-left));
+  }
+  nav { display: flex; gap: 1.25rem; font-family: var(--display); font-weight: 600; font-size: .95rem; }
+  nav a[aria-current] { color: var(--ink); text-decoration: none; }
+  header { display: grid; gap: .6rem; }
+  .apps { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip { font-family: var(--display); font-weight: 700; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); background: var(--chip); padding: .25rem .65rem; border-radius: 999px; }
+  h1, h2 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 800; letter-spacing: -.02em; }
+  h2 { font-size: 1.4rem; font-weight: 700; }
+  p, ul, ol { margin: 0; }
+  ul, ol { padding-left: 1.2rem; display: grid; gap: .4rem; }
+  .lede { font-size: 1.2rem; }
+  section { display: grid; gap: .9rem; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .contact-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; display: grid; gap: .6rem; }
+  .contact { font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+  .muted { color: var(--muted); font-size: .95rem; }
+  .faq { display: grid; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    cursor: pointer; list-style: none; padding: .85rem 2rem .85rem 0; position: relative;
+    font-family: var(--display); font-weight: 700; font-size: 1.05rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: .25rem; top: .7rem; font-size: 1.3rem; color: var(--accent); }
+  details[open] summary::after { content: "−"; }
+  .answer { padding: 0 0 1rem; display: grid; gap: .6rem; }
+  .tag { font-family: var(--display); font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-left: .4rem; }
+  footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); padding-top: 1.25rem; display: grid; gap: .4rem; }
+</style>
+</head>
+<body>
+<main class="page">
+  <nav aria-label="Breeze pages"><a href="support.html" aria-current="page">Support</a><a href="privacy-policy.html">Privacy Policy</a></nav>
+
+  <header>
+    <div class="apps"><span class="chip">Breeze Day</span><span class="chip">Breeze Drive</span></div>
+    <h1>Support</h1>
+    <p class="lede">Help with Breeze Day and Breeze Drive. If your question isn't answered here, email us and we'll get back to you.</p>
+  </header>
+
+  <section class="contact-card" aria-labelledby="contact">
+    <h2 id="contact">Get in touch</h2>
+    <p class="contact"><a href="mailto:tom@writelogic.co.uk?subject=Breeze%20support">tom@writelogic.co.uk</a></p>
+    <p class="muted">Please say which app you're using, your iPhone model and iOS version, and roughly where and when the problem happened. We usually reply within two working days.</p>
+  </section>
+
+  <section aria-labelledby="driving">
+    <h2 id="driving">Driving and road warnings</h2>
+    <div class="faq">
+      <details>
+        <summary>A drive didn't start by itself</summary>
+        <div class="answer">
+          <p>Drives start when your iPhone's motion sensors notice you're in a car, which can take a minute or two after setting off. Check:</p>
+          <ul>
+            <li>Settings → Privacy &amp; Security → Motion &amp; Fitness: Fitness Tracking is on, and the app is allowed.</li>
+            <li>Settings → the app → Location is set to <strong>Always</strong>. With "While Using", warnings stop when the phone is locked.</li>
+            <li>Low Power Mode is off, and Background App Refresh is on for the app.</li>
+            <li><strong>Detect drives</strong> is turned on.</li>
+          </ul>
+          <p>For the most reliable start, add a Shortcuts automation: <strong>Bluetooth → your car → Connects</strong> (or <strong>CarPlay → Connects</strong>), action <strong>Start Drive Mode</strong>, set to Run Immediately. Add a matching Disconnects automation with <strong>Stop Drive Mode</strong>. You can also say "Start drive mode in Breeze Drive" to Siri.</p>
+        </div>
+      </details>
+      <details>
+        <summary>I don't hear warnings about restricted roads</summary>
+        <div class="answer">
+          <p>Restricted roads are shown on the maps for everyone. Spoken warnings, notifications and countdown beeps need <strong>Pro</strong>, which you can try free for a month.</p>
+          <p>School Streets and timed closures are announced only while they're in force, so check the school term dates in Settings → School term dates. Also make sure your phone isn't on silent with the volume all the way down, and that notifications are allowed for the app.</p>
+        </div>
+      </details>
+      <details>
+        <summary>A road is missing, or its times are wrong</summary>
+        <div class="answer">
+          <p>Road restrictions and zones come from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, which volunteers keep up to date, so some roads may be missing or out of date. You can add a road yourself on the Roads tab with <strong>+</strong>, and you can correct OpenStreetMap so it's fixed for everyone. Always follow the road signs.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does it tell me to pay the ULEZ or Congestion Charge?</summary>
+        <div class="answer">
+          <p>It warns you before you enter London's ULEZ, the Congestion Charge zone and Clean Air Zones in other UK cities. After the drive it reminds you to pay, with a link to the official payment page.</p>
+          <p>Tell it about your car in the driving settings under <strong>Your car</strong>: whether it meets ULEZ / Clean Air Zone standards, whether it's electric, and whether you have TfL Auto Pay set up (then there's no reminder to pay for the ULEZ or Congestion Charge). Charges and exemptions change, so check the scheme's own website if you're unsure.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="parking">
+    <h2 id="parking">Parking</h2>
+    <div class="faq">
+      <details>
+        <summary>It didn't remember where I parked</summary>
+        <div class="answer">
+          <p>Your car's position is saved when a drive ends, so the drive needs to have been running (see "A drive didn't start by itself" above). Location needs to be set to Always. The parked car is cleared when your next drive starts.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Reading a parking sign</summary>
+        <div class="answer">
+          <p>Hold the phone square to the sign so the whole sign fills most of the frame, in good light. The text is read on your phone and the photo isn't kept. Signs can be complicated, so check the result against the sign itself.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="day">
+    <h2 id="day">Breeze Day</h2>
+    <div class="faq">
+      <details>
+        <summary>How do I get the morning briefing?</summary>
+        <div class="answer">
+          <p>Create a Shortcuts automation: <strong>Alarm → Wake-Up → Is Stopped</strong>, action <strong>Morning Briefing</strong>, set to Run Immediately. Settings → Shortcuts automations in the app lists every automation it can use.</p>
+        </div>
+      </details>
+      <details>
+        <summary>My train isn't showing, or its status looks wrong</summary>
+        <div class="answer">
+          <p>Add your trains in Settings → Usual routes, with the scheduled departure time and the days you travel. Train times and disruption come from Transport for London's journey planner, which is based on the timetable plus planned works and disruption. It isn't live running information, so check station boards on the day.</p>
+        </div>
+      </details>
+      <details>
+        <summary>The widget is blank or out of date</summary>
+        <div class="answer">
+          <p>The widget shows what the app last saw. Open Breeze Day once to refresh it, and make sure Background App Refresh is on for the app.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Checking food for allergens</summary>
+        <div class="answer">
+          <p>The Food tab passes a photo of the label to our app <a href="https://apps.apple.com/gb/app/munchsafe/id6821929318">MunchSafe</a>, which needs to be installed. MunchSafe's result is a guide only. Always read the label yourself.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Connecting Spotify</summary>
+        <div class="answer">
+          <p>Spotify playback needs Spotify Premium and a Spotify Client ID from the Spotify developer dashboard. Apple Music works without any setup.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="pro">
+    <h2 id="pro">Subscriptions</h2>
+    <div class="faq">
+      <details>
+        <summary>What does Pro add?</summary>
+        <div class="answer">
+          <p>Spoken warnings, notifications and countdown beeps as you approach restricted roads. The roads are on the maps without Pro. New subscribers get the first month free.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Do I need to subscribe in both apps?</summary>
+        <div class="answer">
+          <p>No. A Breeze Day Pro subscription unlocks Breeze Drive Pro, and the other way round, on any device signed in to the same iCloud account. Open the app you subscribed in once after subscribing, so the other app can see it.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Restoring a purchase on a new phone</summary>
+        <div class="answer">
+          <p>Open the Pro screen in Settings and tap <strong>Restore Purchases</strong>, using the same Apple Account you subscribed with.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Cancelling or getting a refund</summary>
+        <div class="answer">
+          <p>Subscriptions are managed by Apple. Cancel in iPhone Settings → your name → Subscriptions, at least 24 hours before the renewal date. For a refund, use <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>, as we can't issue refunds ourselves.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Privacy</h2>
+    <p>There are no accounts, analytics or ads, and your data stays on your phone. Read the full <a href="privacy-policy.html">Privacy Policy</a>.</p>
+  </section>
+
+  <footer>
+    <p>Breeze Day and Breeze Drive use map data © OpenStreetMap contributors, available under the Open Database Licence. Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. Powered by TfL Open Data.</p>
+    <p>Warnings are an aid, not a replacement for road signs. Always drive safely and follow the signs.</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<title>Breeze Shortcuts Setup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a short intro, an automation picker, then the six real steps in order, each a phone drawing beside its instruction. */
+:root {
+  --bg: #F3F7F7;
+  --surface: #FFFFFF;
+  --ink: #13222B;
+  --muted: #5B6E77;
+  --line: #D8E3E5;
+  --accent: #0B7A84;
+  --accent-soft: #DDF0F1;
+  --phone-bg: #F2F2F7;
+  --phone-card: #FFFFFF;
+  --phone-ink: #111418;
+  --phone-sub: #8A8F98;
+  --phone-sep: #E3E4E8;
+  --ios-blue: #0A7AFF;
+  --ios-green: #34C759;
+  --frame: #1C2328;
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "Instrument Sans", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1619; --surface: #152127; --ink: #E5EEF0; --muted: #93A6AE; --line: #26363D;
+    --accent: #4CC3CC; --accent-soft: #173A3F;
+    --phone-bg: #000000; --phone-card: #1C1C1E; --phone-ink: #F2F2F7; --phone-sub: #8E8E93; --phone-sep: #2C2C2E;
+    --ios-blue: #0A84FF; --ios-green: #30D158; --frame: #3A444A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1619; --surface: #152127; --ink: #E5EEF0; --muted: #93A6AE; --line: #26363D;
+  --accent: #4CC3CC; --accent-soft: #173A3F;
+  --phone-bg: #000000; --phone-card: #1C1C1E; --phone-ink: #F2F2F7; --phone-sub: #8E8E93; --phone-sep: #2C2C2E;
+  --ios-blue: #0A84FF; --ios-green: #30D158; --frame: #3A444A;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.01em; }
+h2 { font-size: 24px; }
+h3 { font-size: 19px; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; }
+header { display: flex; flex-direction: column; gap: 12px; }
+header p { color: var(--muted); font-size: 17px; }
+code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
+
+/* Picker */
+.picker { display: flex; flex-direction: column; gap: 14px; }
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.group-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: 500 14px var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.chip:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.summary {
+  background: var(--accent-soft); border-radius: 14px; padding: 16px 18px; display: grid;
+  grid-template-columns: auto 1fr; gap: 6px 16px; align-items: baseline;
+}
+.summary dt { font-size: 13px; color: var(--muted); font-weight: 600; }
+.summary dd { margin: 0; min-width: 0; }
+.summary .why { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
+
+/* Steps */
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+.step {
+  display: grid; grid-template-columns: 236px 1fr; gap: 28px; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+}
+.step-text { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.num { font-family: var(--font-display); font-weight: 700; color: var(--accent); font-size: 15px; }
+.step-text p { color: var(--ink); }
+.tip { font-size: 14px; color: var(--muted); }
+@media (max-width: 640px) {
+  .step { grid-template-columns: 1fr; justify-items: center; }
+  .step-text { justify-self: stretch; }
+}
+
+/* Phone drawing */
+.phone {
+  width: 236px; max-width: 100%; aspect-ratio: 236 / 470; border-radius: 34px; background: var(--frame); padding: 8px;
+  flex-shrink: 0;
+}
+.screen {
+  height: 100%; border-radius: 27px; background: var(--phone-bg); color: var(--phone-ink); overflow: hidden;
+  font-family: -apple-system, "SF Pro Text", var(--font-body); font-size: 11px; display: flex; flex-direction: column;
+  position: relative;
+}
+.status { height: 26px; display: flex; justify-content: space-between; align-items: center; padding: 0 18px; font-weight: 600; font-size: 10px; }
+.island { width: 62px; height: 17px; border-radius: 10px; background: #000; }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 4px 12px 2px; color: var(--ios-blue); font-size: 11px; min-height: 22px; }
+.nav b { color: var(--phone-ink); font-weight: 600; }
+.big { font-size: 20px; font-weight: 700; padding: 2px 12px 8px; }
+.body { padding: 0 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
+.sec { font-size: 9px; text-transform: uppercase; color: var(--phone-sub); padding: 2px 6px 0; letter-spacing: 0.02em; }
+.card { background: var(--phone-card); border-radius: 10px; overflow: hidden; }
+.row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--phone-sep); min-height: 30px; }
+.row:last-child { border-bottom: 0; }
+.row .grow { flex: 1; min-width: 0; }
+.row .sub { color: var(--phone-sub); }
+.row.hl { background: color-mix(in srgb, var(--ios-blue) 14%, var(--phone-card)); }
+.ico { width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center; color: #fff; font-size: 11px; flex-shrink: 0; }
+.check { color: var(--ios-blue); font-weight: 700; }
+.chev { color: var(--phone-sub); }
+.toggle { width: 28px; height: 17px; border-radius: 9px; background: var(--phone-sep); position: relative; flex-shrink: 0; }
+.toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; }
+.toggle.on { background: var(--ios-green); }
+.toggle.on::after { left: 13px; }
+.search { background: var(--phone-card); border-radius: 9px; padding: 7px 9px; color: var(--phone-sub); }
+.search b { color: var(--phone-ink); font-weight: 500; }
+.tabbar { display: flex; justify-content: space-around; padding: 8px 6px 14px; border-top: 1px solid var(--phone-sep); color: var(--phone-sub); font-size: 9px; }
+.tabbar .on { color: var(--ios-blue); font-weight: 600; }
+.tap {
+  position: absolute; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent); pointer-events: none;
+}
+.btn { margin: 6px 10px 12px; background: var(--ios-blue); color: #fff; text-align: center; border-radius: 10px; padding: 9px; font-weight: 600; }
+.empty { color: var(--phone-sub); text-align: center; padding: 18px 10px; }
+.action-block { background: var(--phone-card); border-radius: 10px; padding: 10px; display: flex; gap: 8px; align-items: center; }
+.app-ico { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(160deg, #4CC3CC, #0B7A84); flex-shrink: 0; }
+figcaption { font-size: 12px; color: var(--muted); }
+
+/* Reference */
+.ref { display: flex; flex-direction: column; gap: 14px; }
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; min-width: 600px; font-size: 15px; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.note { display: flex; flex-direction: column; gap: 6px; }
+.note p { color: var(--muted); font-size: 15px; }
+footer { color: var(--muted); font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tap { animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.18); opacity: 0.7; } }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Breeze Day · Breeze Drive</span>
+    <h1>Setting up the Shortcuts automations</h1>
+    <p>iOS won't let an app start itself when your alarm stops or you get into the car. A Shortcuts automation can, by running a Breeze action for you. Each one takes about a minute to set up in the Shortcuts app on your iPhone.</p>
+  </header>
+
+  <section class="picker" aria-labelledby="pick-h">
+    <h2 id="pick-h">Which automation?</h2>
+    <div class="groups">
+      <div class="group">
+        <span class="group-label">Breeze Day</span>
+        <div class="chips" id="chips-day"></div>
+      </div>
+      <div class="group">
+        <span class="group-label">Breeze Day or Breeze Drive</span>
+        <div class="chips" id="chips-drive"></div>
+      </div>
+    </div>
+    <dl class="summary" id="summary"></dl>
+  </section>
+
+  <section aria-labelledby="steps-h" style="display:flex;flex-direction:column;gap:16px">
+    <h2 id="steps-h">Steps in the Shortcuts app</h2>
+    <ol class="steps" id="steps"></ol>
+    <figcaption>The phone pictures are drawings of the Shortcuts screens, not screenshots. Wording can differ slightly between iOS versions.</figcaption>
+  </section>
+
+  <section class="ref" aria-labelledby="ref-h">
+    <h2 id="ref-h">All the automations</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>When</th><th>Trigger in Shortcuts</th><th>Action to add</th><th>App</th></tr></thead>
+        <tbody id="ref-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ref" aria-labelledby="notes-h">
+    <h2 id="notes-h">Good to know</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>Run Immediately</h3>
+        <p>Pick Run Immediately and turn off Notify When Run. Otherwise iOS asks you to tap a notification every time, which defeats the point in the car.</p>
+      </div>
+      <div class="note">
+        <h3>Drive actions: one app</h3>
+        <p>Start Drive Mode and Stop Drive Mode exist in both apps. Add the car automations for the app you drive with, not both.</p>
+      </div>
+      <div class="note">
+        <h3>The Wake-Up alarm</h3>
+        <p>Wake-Up is the alarm from your Sleep schedule in the Health app. If you use an ordinary alarm instead, choose Existing and pick it.</p>
+      </div>
+      <div class="note">
+        <h3>No automation needed</h3>
+        <p>Leaving home works by itself once home is set in Breeze Day (Settings → Home, work &amp; bins). The evening check also runs if you open Breeze Day after 6pm.</p>
+      </div>
+      <div class="note">
+        <h3>Or just ask Siri</h3>
+        <p>"Morning briefing from Breeze Day", "Start drive mode in Breeze Drive", "Find parking with Breeze Drive". These work without any setup.</p>
+      </div>
+      <div class="note">
+        <h3>The list in the apps</h3>
+        <p>Settings → Shortcuts automations in each app shows the same triggers and actions, for when you're setting up on the phone.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Shortcuts and iOS are Apple's. This page is a setup guide for Breeze Day and Breeze Drive.</footer>
+</div>
+
+<script>
+const A = {
+  morning: {
+    group: "day", chip: "Morning briefing", when: "When your wake-up alarm is stopped",
+    trigger: "Alarm", triggerColor: "#FF9500", triggerGlyph: "⏰",
+    detail: "Wake-Up · Is Stopped", action: "Morning Briefing", app: "Breeze Day",
+    why: "Speaks the weather, wet or dry ground, bins, and your train if it leaves within the hour.",
+    options: [["sec", "Alarm"], ["check", "Wake-Up"], ["plain", "Existing"], ["sec", "When"], ["plain", "Goes Off"], ["plain", "Is Snoozed"], ["check", "Is Stopped"]]
+  },
+  ride: {
+    group: "day", chip: "Ride starts", when: "When you start a cycling workout on the Watch",
+    trigger: "Apple Watch Workout", triggerColor: "#34C759", triggerGlyph: "⌚",
+    detail: "Starts · Cycling", action: "Leaving for a Ride", app: "Breeze Day",
+    why: "Checks your bike lights and battery, sunset, and the weather before you set off.",
+    options: [["sec", "When"], ["check", "Starts"], ["plain", "Ends"], ["sec", "Workout Types"], ["value", "Workout", "Cycling"]]
+  },
+  postride: {
+    group: "day", chip: "Ride ends", when: "When the cycling workout ends",
+    trigger: "Apple Watch Workout", triggerColor: "#34C759", triggerGlyph: "⌚",
+    detail: "Ends · Cycling", action: "Run Post-Ride Check", app: "Breeze Day",
+    why: "Reminds you to charge the bike lights and battery if they need it.",
+    options: [["sec", "When"], ["plain", "Starts"], ["check", "Ends"], ["sec", "Workout Types"], ["value", "Workout", "Cycling"]]
+  },
+  evening: {
+    group: "day", chip: "Evening check", when: "Every evening at 8pm",
+    trigger: "Time of Day", triggerColor: "#5856D6", triggerGlyph: "◐",
+    detail: "8:00 pm · Daily", action: "Evening Check", app: "Breeze Day",
+    why: "Frost or ice overnight, bins to put out, and whether to charge your phone.",
+    options: [["sec", "Time"], ["check", "Time of Day"], ["value", "", "8:00 pm"], ["sec", "Repeat"], ["check", "Daily"], ["plain", "Weekly"]]
+  },
+  drivestart: {
+    group: "drive", chip: "Car connects", when: "When the phone connects to your car",
+    trigger: "Bluetooth", triggerColor: "#0A7AFF", triggerGlyph: "ᛒ",
+    detail: "Your car · Is Connected", action: "Start Drive Mode", app: "Breeze Day or Breeze Drive",
+    why: "Starts drive mode straight away: road warnings, the drive map, and saving where you park. Never mistakes a train for the car. With CarPlay, use the CarPlay trigger and Connects instead.",
+    options: [["sec", "Device"], ["value", "Device", "Your car"], ["sec", "When"], ["check", "Is Connected"], ["plain", "Is Disconnected"]]
+  },
+  drivestop: {
+    group: "drive", chip: "Car disconnects", when: "When the phone leaves your car",
+    trigger: "Bluetooth", triggerColor: "#0A7AFF", triggerGlyph: "ᛒ",
+    detail: "Your car · Is Disconnected", action: "Stop Drive Mode", app: "Breeze Day or Breeze Drive",
+    why: "Ends the drive and saves where the car is parked. With CarPlay, use the CarPlay trigger and Disconnects.",
+    options: [["sec", "Device"], ["value", "Device", "Your car"], ["sec", "When"], ["plain", "Is Connected"], ["check", "Is Disconnected"]]
+  }
+};
+const order = ["morning", "ride", "postride", "evening", "drivestart", "drivestop"];
+const triggers = [["Time of Day", "#5856D6", "◐"], ["Alarm", "#FF9500", "⏰"], ["Apple Watch Workout", "#34C759", "⌚"], ["Bluetooth", "#0A7AFF", "ᛒ"], ["CarPlay", "#111418", "▶"], ["Wi-Fi", "#0A7AFF", "◠"]];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+let current = "morning";
+try { const saved = localStorage.getItem("breeze-shortcut"); if (saved && A[saved]) current = saved; } catch (e) {}
+if (location.hash && A[location.hash.slice(1)]) current = location.hash.slice(1);
+
+function phone(title, inner, opts = {}) {
+  return `<div class="phone" aria-hidden="true"><div class="screen">
+    <div class="status"><span>9:41</span><span class="island"></span><span>●●●</span></div>
+    ${inner}
+    ${opts.tap ? `<span class="tap" style="left:${opts.tap[0]}%;top:${opts.tap[1]}%"></span>` : ""}
+  </div></div>`;
+}
+const ico = (c, g) => `<span class="ico" style="background:${c}">${g}</span>`;
+
+function screens(a) {
+  const s1 = phone("Automation", `
+    <div class="nav"><span></span><span>+</span></div>
+    <div class="big">Automation</div>
+    <div class="body">
+      <div class="card">
+        <div class="row">${ico("#FF9500", "⏰")}<span class="grow">When Wake-Up alarm is stopped<br><span class="sub">Example of a finished one</span></span></div>
+      </div>
+      <div class="empty">Tap + for a new automation</div>
+    </div>
+    <div class="tabbar"><span>Shortcuts</span><span class="on">Automation</span><span>Gallery</span></div>`, { tap: [86, 9] });
+
+  const list = triggers.map(([n, c, g]) =>
+    `<div class="row ${n === a.trigger ? "hl" : ""}">${ico(c, g)}<span class="grow">${esc(n)}</span><span class="chev">›</span></div>`).join("");
+  const idx = Math.max(0, triggers.findIndex(t => t[0] === a.trigger));
+  const s2 = phone("Trigger", `
+    <div class="nav"><span>Cancel</span><b>New Automation</b><span></span></div>
+    <div class="body" style="padding-top:8px">
+      <div class="search">Search</div>
+      <div class="card">${list}</div>
+    </div>`, { tap: [80, 31 + idx * 8.4] });
+
+  // Group the trigger's options into titled cards.
+  const groups = [];
+  for (const o of a.options) {
+    if (o[0] === "sec") { groups.push({ title: o[1], rows: [] }); continue; }
+    const row = o[0] === "check" ? `<div class="row"><span class="grow">${esc(o[1])}</span><span class="check">✓</span></div>`
+      : o[0] === "value" ? `<div class="row"><span class="grow">${esc(o[1] || "Time")}</span><span class="sub">${esc(o[2])}</span><span class="chev">›</span></div>`
+      : `<div class="row"><span class="grow">${esc(o[1])}</span></div>`;
+    groups[groups.length - 1].rows.push(row);
+  }
+  const opt = groups.map(g => `<div class="sec">${esc(g.title)}</div><div class="card">${g.rows.join("")}</div>`).join("");
+  const s3 = phone("Options", `
+    <div class="nav"><span>‹ Back</span><b>${esc(a.trigger)}</b><span>Next</span></div>
+    <div class="body" style="padding-top:6px">
+      ${opt}
+      <div class="sec">Run</div>
+      <div class="card">
+        <div class="row"><span class="grow">Run After Confirmation</span></div>
+        <div class="row hl"><span class="grow">Run Immediately</span><span class="check">✓</span></div>
+        <div class="row"><span class="grow">Notify When Run</span><span class="toggle"></span></div>
+      </div>
+    </div>`, { tap: [86, 9] });
+
+  const s4 = phone("Blank", `
+    <div class="nav"><span>‹ Back</span><b>When I Run</b><span></span></div>
+    <div class="body" style="padding-top:8px">
+      <div class="card"><div class="row hl"><span class="grow"><b>New Blank Automation</b></span><span class="chev">›</span></div></div>
+      <div class="sec">Get Started</div>
+      <div class="card">
+        <div class="row"><span class="grow sub">Suggested shortcuts…</span></div>
+        <div class="row"><span class="grow sub">…</span></div>
+      </div>
+    </div>`, { tap: [46, 15] });
+
+  const appName = a.app.startsWith("Breeze Day or") ? "Breeze Drive" : a.app;
+  const otherActions = appName === "Breeze Drive"
+    ? ["Start Drive Mode", "Stop Drive Mode", "Find Parking"]
+    : ["Morning Briefing", "Afternoon Briefing", "Leaving for a Ride", "Run Post-Ride Check", "Evening Check", "Start Drive Mode", "Stop Drive Mode"];
+  const acts = otherActions.map(n => `<div class="row ${n === a.action ? "hl" : ""}"><span class="grow">${esc(n)}</span></div>`).join("");
+  const s5 = phone("Action", `
+    <div class="nav"><span></span><b>Add Action</b><span>✕</span></div>
+    <div class="body" style="padding-top:6px">
+      <div class="search"><b>${esc(appName)}</b></div>
+      <div class="sec">${esc(appName)}</div>
+      <div class="card">${acts}</div>
+    </div>`, { tap: [70, 30 + otherActions.indexOf(a.action) * 7.3] });
+
+  const s6 = phone("Done", `
+    <div class="nav"><span>‹ Back</span><b>Automation</b><span>Done</span></div>
+    <div class="body" style="padding-top:8px">
+      <div class="action-block">${ico(a.triggerColor, a.triggerGlyph)}<span class="grow">When <b>${esc(a.trigger)}</b><br><span class="sub">${esc(a.detail)}</span></span></div>
+      <div class="action-block"><span class="app-ico"></span><span class="grow"><b>${esc(a.action)}</b><br><span class="sub">${esc(appName)}</span></span></div>
+    </div>`, { tap: [86, 9] });
+
+  return [
+    ["Open the Automation tab", `Open <b>Shortcuts</b>, tap <b>Automation</b> at the bottom, then <b>+</b> (or New Automation) at the top.`, "", s1],
+    [`Choose ${esc(a.trigger)}`, `Scroll to <b>${esc(a.trigger)}</b> and tap it.`, a.trigger === "Bluetooth" ? "Your car only shows here once the phone has paired with it. For CarPlay, choose CarPlay instead." : "", s2],
+    ["Set when it runs", `Choose <b>${esc(a.detail)}</b>. At the bottom pick <b>Run Immediately</b> and leave <b>Notify When Run</b> off, then tap <b>Next</b>.`, a.trigger === "Alarm" ? "No Wake-Up alarm? Choose Existing and pick your usual alarm." : "", s3],
+    ["Start a blank automation", `Tap <b>New Blank Automation</b>.`, "", s4],
+    [`Add ${esc(a.action)}`, `Tap <b>Add Action</b>, search for <b>${esc(appName)}</b>, and tap <b>${esc(a.action)}</b>.`, a.app.startsWith("Breeze Day or") ? "Search for Breeze Day instead if that's the app you drive with. The action has the same name." : "", s5],
+    ["Tap Done", `Check it reads <b>When ${esc(a.trigger)}</b> → <b>${esc(a.action)}</b>, and tap <b>Done</b>. That's it.`, "", s6]
+  ];
+}
+
+function render() {
+  const a = A[current];
+  for (const g of ["day", "drive"]) {
+    document.getElementById("chips-" + g).innerHTML = order.filter(k => A[k].group === g).map(k =>
+      `<button class="chip" type="button" id="chip-${k}" data-k="${k}" aria-pressed="${k === current}">${esc(A[k].chip)}</button>`).join("");
+  }
+  document.getElementById("summary").innerHTML = `
+    <dt>Trigger</dt><dd>${esc(a.trigger)} · ${esc(a.detail)}</dd>
+    <dt>Action</dt><dd><span class="mono">${esc(a.action)}</span> (${esc(a.app)})</dd>
+    <p class="why">${esc(a.why)}</p>`;
+  document.getElementById("steps").innerHTML = screens(a).map(([t, body, tip, ph], i) => `
+    <li class="step">${ph}
+      <div class="step-text">
+        <span class="num">Step ${i + 1} of 6</span>
+        <h3>${t}</h3>
+        <p>${body}</p>
+        ${tip ? `<p class="tip">${esc(tip)}</p>` : ""}
+      </div>
+    </li>`).join("");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  current = b.dataset.k;
+  try { localStorage.setItem("breeze-shortcut", current); } catch (err) {}
+  history.replaceState(null, "", "#" + current);
+  render();
+});
+window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if (A[k]) { current = k; render(); } });
+
+document.getElementById("ref-rows").innerHTML = order.map(k => {
+  const a = A[k];
+  return `<tr><td>${esc(a.when)}</td><td>${esc(a.trigger)} → ${esc(a.detail)}</td><td class="mono">${esc(a.action)}</td><td>${esc(a.app)}</td></tr>`;
+}).join("");
+render();
+</script>
