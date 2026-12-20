@@ -1,1 +1,135 @@
-<body>WriteLogic's site</body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WriteLogic – Simple, useful iPhone apps</title>
+<meta name="description" content="WriteLogic makes small, focused iPhone apps: MunchSafe allergy scanner, PasserBy audio tour guide, Unfold flashcards, Protractor angle finder and Breeze Drive road alerts.">
+<meta property="og:title" content="WriteLogic – Simple, useful iPhone apps">
+<meta property="og:description" content="Allergy scanning, audio tours, flashcards, angle measuring and UK road alerts. No accounts, no fuss.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.writelogic.co.uk/">
+<link rel="icon" type="image/png" href="icons/unfold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+  :root {
+    --bg: #F6F8FD; --surface: #FFFFFF; --fg: #14224A; --muted: #55617F;
+    --line: #DCE3F2; --brand: #0A4FDF; --brand-fg: #FFFFFF;
+    --font-display: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0B1226; --surface: #131D3A; --fg: #E6EBF7; --muted: #A2ADC9;
+            --line: #263359; --brand: #1E5FE8; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+  .wrap { max-width: 960px; margin: 0 auto;
+          padding-left: max(20px, env(safe-area-inset-left, 0px));
+          padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  header { background: var(--brand); color: var(--brand-fg); }
+  header .wrap { padding-block: 56px 64px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 800; line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(32px, 6vw, 48px); }
+  header p { font-size: 19px; margin: 12px 0 0; max-width: 34em; opacity: .92; }
+  main .wrap { padding-block: 40px 64px; }
+  .apps { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .app { background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+         padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .app-head { display: flex; align-items: center; gap: 16px; }
+  .app img { width: 72px; height: 72px; border-radius: 16px; flex: none;
+             box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .app h2 { font-size: 22px; }
+  .tag { color: var(--muted); font-size: 15px; margin: 2px 0 0; }
+  .app p { margin: 0; }
+  .cta { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 8px; }
+  .store { display: inline-block; background: #000; color: #fff; text-decoration: none;
+           font-weight: 700; padding: 10px 18px; border-radius: 12px; }
+  .store:hover { background: #222; }
+  .links a { color: var(--muted); font-size: 15px; margin-right: 12px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  footer .wrap { padding-block: 24px 40px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>WriteLogic</h1>
+    <p>Small iPhone apps that do one job well. No accounts, no clutter.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="apps">
+
+      <article class="app">
+        <div class="app-head">
+          <img src="icons/munchsafe.png" alt="MunchSafe app icon">
+          <div><h2>MunchSafe</h2><p class="tag">Allergy scanner</p></div>
+        </div>
+        <p>Point your camera at a food label and find out in seconds whether it's safe for your allergies. Reads ingredients in many languages, so it works on holiday too.</p>
+        <div class="cta">
+          <a class="store" href="https://apps.apple.com/gb/app/munchsafe/id6821929318">View on the App Store</a>
+        </div>
+      </article>
+
+      <article class="app">
+        <div class="app-head">
+          <img src="icons/passerby.png" alt="PasserBy app icon">
+          <div><h2>PasserBy</h2><p class="tag">Audio tour guide</p></div>
+        </div>
+        <p>Put your phone in your pocket and PasserBy tells you about the places you walk or drive past: "On your left…". Works anywhere in the world.</p>
+        <div class="cta">
+          <a class="store" href="https://apps.apple.com/gb/app/passerby/id6761765417">View on the App Store</a>
+        </div>
+      </article>
+
+      <article class="app">
+        <div class="app-head">
+          <img src="icons/unfold.png" alt="Unfold app icon">
+          <div><h2>Unfold</h2><p class="tag">Flashcards</p></div>
+        </div>
+        <p>Type any topic and get a ready-made flashcard deck. Practise only the cards you missed, learn every flag with a world map, and fold your phone to reveal answers.</p>
+        <div class="cta">
+          <a class="store" href="https://apps.apple.com/gb/app/unfold-flashcards/id6823808600">View on the App Store</a>
+          <span class="links"><a href="unfold/support.html">Support</a><a href="unfold/privacy.html">Privacy</a></span>
+        </div>
+      </article>
+
+      <article class="app">
+        <div class="app-head">
+          <img src="icons/protractor.png" alt="Protractor app icon">
+          <div><h2>Protractor</h2><p class="tag">Angle finder</p></div>
+        </div>
+        <p>Turn your iPhone into a protractor. Line it up with two edges and read the angle, with a tick you can feel at every degree. On a foldable iPhone, just open the hinge.</p>
+        <div class="cta">
+          <a class="store" href="https://apps.apple.com/gb/app/protractor-fold/id6823804784">View on the App Store</a>
+          <span class="links"><a href="protractor/support.html">Support</a><a href="protractor/privacy.html">Privacy</a></span>
+        </div>
+      </article>
+
+      <article class="app">
+        <div class="app-head">
+          <img src="icons/breezedrive.png" alt="Breeze Drive app icon">
+          <div><h2>Breeze Drive</h2><p class="tag">UK road alerts</p></div>
+        </div>
+        <p>Avoid the fines that catch drivers out. Get warned before you reach a school street, bus gate, timed closure, ULEZ or Congestion Charge zone.</p>
+        <div class="cta">
+          <a class="store" href="https://apps.apple.com/gb/app/breeze-drive/id6837798824">View on the App Store</a>
+          <span class="links"><a href="breezedrive/support.html">Support</a><a href="breezedrive/privacy-policy.html">Privacy</a></span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 WriteLogic</div>
+</footer>
+</body>
+</html>
